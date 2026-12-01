@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Аминочки ♡</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pink: #c58e96;
+    --dark: #745158;
+    --cream: #fffaf7;
+    --bg: #f9efeb;
+}
+
+body {
+    background: var(--bg);
+    color: var(--dark);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+}
+
+.page {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    animation: appear .8s ease;
+}
+
+.page.active {
+    display: flex;
+}
+
+@keyframes appear {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(48px, 9vw, 85px);
+    font-weight: normal;
+    color: #b98285;
+}
+
+h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: normal;
+    color: #b98285;
+    margin-bottom: 20px;
+}
+
+p {
+    line-height: 1.9;
+    font-size: 15px;
+}
+
+.card {
+    width: min(100%, 650px);
+    background: rgba(255,255,255,.75);
+    padding: 35px 25px;
+    border-radius: 30px;
+    box-shadow: 0 15px 50px #bd91911c;
+    margin: 15px auto;
+}
+
+.btn {
+    background: linear-gradient(135deg,#d9a8ad,#b98285);
+    color: white;
+    padding: 15px 30px;
+    border-radius: 40px;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin: 12px 5px;
+    transition: .3s;
+    box-shadow: 0 7px 20px #b9828533;
+}
+
+.btn:hover {
+    transform: translateY(-4px) scale(1.03);
+}
+
+.heart {
+    font-size: 40px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {transform:scale(1.25);}
+}
+
+.small {
+    font-size: 12px;
+    opacity: .7;
+    margin-top: 20px;
+}
+
+.floating {
+    position: fixed;
+    pointer-events: none;
+    z-index: 20;
+    animation: floatUp 5s linear forwards;
+}
+
+@keyframes floatUp {
+    from {transform:translateY(0) rotate(0);opacity:1;}
+    to {transform:translateY(-110vh) rotate(360deg);opacity:0;}
+}
+
+/* ENVELOPE */
+
+.envelope {
+    width: 240px;
+    height: 155px;
+    background: #d7a4a8;
+    position: relative;
+    margin: 40px auto;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 15px 30px #0001;
+}
+
+.envelope:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    border-left: 120px solid transparent;
+    border-right: 120px solid transparent;
+    border-top: 90px solid #c58e96;
+    transform-origin: top;
+    transition: .7s;
+    z-index: 2;
+}
+
+.envelope.open:before {
+    transform: rotateX(180deg);
+}
+
+.envelope:after {
+    content: "♡";
+    position: absolute;
+    top: 55px;
+    left: 105px;
+    font-size: 35px;
+    color: white;
+}
+
+/* GALLERY */
+
+.gallery {
+    width: min(100%, 950px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(140px,1fr));
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.gallery img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    border-radius: 17px;
+    cursor: pointer;
+    transition: .4s;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.gallery img:hover {
+    transform: scale(1.04) rotate(-1deg);
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #261b20ed;
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.lightbox.show {
+    display: flex;
+}
+
+.lightbox img {
+    max-width: 95%;
+    max-height: 80vh;
+    border-radius: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    color: white;
+    font-size: 35px;
+    background: none;
+}
+
+/* GIFTS */
+
+.gifts {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.gift {
+    width: 130px;
+    height: 130px;
+    background: #f4dadd;
+    border-radius: 22px;
+    font-size: 55px;
+    transition: .3s;
+    box-shadow: 0 10px 20px #0001;
+}
+
+.gift:hover {
+    transform: translateY(-10px) rotate(5deg);
+}
+
+/* WISHES */
+
+.wish {
+    background: #fff;
+    padding: 22px;
+    border-radius: 20px;
+    margin: 12px auto;
+    max-width: 480px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.wish:hover {
+    transform: scale(1.03);
+}
+
+.hidden-text {
+    display: none;
+    margin-top: 15px;
+}
+
+.hidden-text.show {
+    display: block;
+    animation: appear .5s;
+}
+
+/* FINAL */
+
+.final-heart {
+    font-size: 85px;
+    animation: pulse 1.5s infinite;
+}
+
+footer {
+    font-size: 12px;
+    margin-top: 30px;
+    opacity: .65;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 1. START -->
+
+<section class="page active" id="p1">
+
+<div class="heart">♡</div>
+
+<p>У нас для тебя кое-что особенное...</p>
+
+<h1>Аминочка</h1>
+
+<p>Сегодня этот маленький мир создан специально для тебя.</p>
+
+<button class="btn" onclick="go(2)">
+ОТКРЫТЬ ПОДАРОК ♡
+</button>
+
+<p class="small">Тебя ждёт кое-что очень приятное...</p>
+
+</section>
+
+
+<!-- 2. LETTER -->
+
+<section class="page" id="p2">
+
+<h2>Небольшое письмо</h2>
+
+<p>Иногда самые приятные слова хочется сохранить...</p>
+
+<div class="envelope" onclick="openLetter(this)"></div>
+
+<div class="card" id="letter" style="display:none">
+
+<p>
+Аминочка! ♡
+<br><br>
+Иногда хочется просто остановить время,
+сохранить самые красивые моменты
+и напомнить дорогому человеку,
+насколько он прекрасен.
+<br><br>
+Мы хотим пожелать тебе побольше счастливых
+моментов, искренних улыбок и людей,
+рядом с которыми можно быть собой.
+<br><br>
+Пусть исполняются даже самые маленькие желания,
+каждый день приносит что-нибудь хорошее,
+а впереди ждёт огромное количество
+прекрасных событий.
+<br><br>
+Ты заслуживаешь всего самого доброго!
+<br><br>
+Обнимаем тебя ♡
+</p>
+
+</div>
+
+<button class="btn" onclick="go(3)">ДАЛЬШЕ ♡</button>
+
+</section>
+
+
+<!-- 3. PHOTOS -->
+
+<section class="page" id="p3">
+
+<h2>Маленькая коллекция воспоминаний</h2>
+
+<p>Некоторые моменты хочется пересматривать снова и снова.</p>
+
+<div class="gallery" id="gallery"></div>
+
+<p class="small">Нажми на любую фотографию, чтобы рассмотреть её поближе ♡</p>
+
+<button class="btn" onclick="go(4)">ПРОДОЛЖИТЬ</button>
+
+</section>
+
+
+<!-- 4. WISHES -->
+
+<section class="page" id="p4">
+
+<h2>Немного волшебства</h2>
+
+<p>Нажимай на карточки. В каждой спрятано пожелание.</p>
+
+<div class="wish" onclick="reveal(this)">
+♡ Счастье
+<div class="hidden-text">
+Пусть поводов улыбаться будет намного больше, чем поводов грустить.
+</div>
+</div>
+
+<div class="wish" onclick="reveal(this)">
+♡ Любовь
+<div class="hidden-text">
+Пусть тебя окружают люди, которые ценят, понимают и искренне любят тебя.
+</div>
+</div>
+
+<div class="wish" onclick="reveal(this)">
+♡ Мечты
+<div class="hidden-text">
+Пусть даже самые смелые мечты однажды станут твоей реальностью.
+</div>
+</div>
+
+<div class="wish" onclick="reveal(this)">
+♡ Приключения
+<div class="hidden-text">
+Пусть впереди будет множество путешествий, открытий и незабываемых впечатлений.
+</div>
+</div>
+
+<div class="wish" onclick="reveal(this)">
+♡ Улыбки
+<div class="hidden-text">
+Никогда не теряй свою особенную улыбку. Она делает мир красивее!
+</div>
+</div>
+
+<button class="btn" onclick="go(5)">ЕЩЁ ОДИН СЮРПРИЗ</button>
+
+</section>
+
+
+<!-- 5. GIFTS -->
+
+<section class="page" id="p5">
+
+<h2>Для тебя кое-что припасено</h2>
+
+<p>Выбери любую коробочку ♡</p>
+
+<div class="gifts">
+
+<button class="gift" onclick="gift(0)">🎁</button>
+<button class="gift" onclick="gift(1)">🎀</button>
+<button class="gift" onclick="gift(2)">💝</button>
+<button class="gift" onclick="gift(3)">🌸</button>
+
+</div>
+
+<div class="card" id="giftText" style="display:none">
+<p id="giftMessage"></p>
+</div>
+
+<button class="btn" onclick="go(6)">ДАЛЬШЕ ♡</button>
+
+</section>
+
+
+<!-- 6. GAME -->
+
+<section class="page" id="p6">
+
+<h2>Небольшая игра</h2>
+
+<p>Как думаешь, что мы желаем тебе больше всего?</p>
+
+<div class="card">
+
+<button class="btn" onclick="answer(0)">Больше счастья</button>
+
+<button class="btn" onclick="answer(1)">Исполнения мечт</button>
+
+<button class="btn" onclick="answer(2)">Всего самого прекрасного</button>
+
+<p id="answerText" style="margin-top:20px"></p>
+
+</div>
+
+<button class="btn" onclick="go(7)">К ПОСЛЕДНЕМУ СЮРПРИЗУ</button>
+
+</section>
+
+
+<!-- 7. SECRET -->
+
+<section class="page" id="p7">
+
+<h2>Маленький секрет...</h2>
+
+<div class="card">
+
+<p>Здесь спрятано особенное послание.</p>
+
+<button class="btn" onclick="secret()">
+УЗНАТЬ СЕКРЕТ
+</button>
+
+<p id="secretText" style="display:none;margin-top:25px">
+Аминочка, никогда не сомневайся в себе.
+Ты невероятная, уникальная и заслуживаешь
+самого прекрасного, что может подарить жизнь.
+Пусть впереди тебя ждёт только хорошее! ♡
+</p>
+
+</div>
+
+<button class="btn" onclick="go(8)">ЗАВЕРШИТЬ ПРАЗДНИК</button>
+
+</section>
+
+
+<!-- 8. FINAL -->
+
+<section class="page" id="p8">
+
+<div class="final-heart">💗</div>
+
+<h1>С днём рождения!</h1>
+
+<div class="card">
+
+<p>
+Аминочка, пусть в твоей жизни будет
+как можно больше счастливых дней,
+искренних улыбок и исполнения желаний.
+<br><br>
+Пусть рядом всегда будут люди,
+которые ценят тебя, поддерживают
+и делают счастливой.
+<br><br>
+Пусть впереди тебя ждёт целая жизнь,
+наполненная любовью, счастьем,
+красотой и незабываемыми впечатлениями.
+<br><br>
+Ты заслуживаешь всего самого прекрасного!
+</p>
+
+<h2 style="margin-top:30px">
+С любовью ♡
+</h2>
+
+<p>От Насти и Данила</p>
+
+</div>
+
+<button class="btn" onclick="celebrate()">
+ЕЩЁ НЕМНОГО ВОЛШЕБСТВА ✨
+</button>
+
+<footer>Создано с любовью специально для тебя ♡</footer>
+
+</section>
+
+
+<!-- PHOTO VIEW -->
+
+<div class="lightbox" id="lightbox" onclick="closePhoto()">
+
+<button class="close">×</button>
+
+<img id="bigPhoto" src="" alt="">
+
+</div>
+
+
+<script>
+
+// NAVIGATION
+
+function go(number) {
+
+document.querySelectorAll('.page').forEach(p => {
+    p.classList.remove('active');
+});
+
+document.getElementById('p'+number).classList.add('active');
+
+window.scrollTo({top:0,behavior:'smooth'});
+
+}
+
+
+// LETTER
+
+function openLetter(element) {
+
+element.classList.add('open');
+
+setTimeout(() => {
+    document.getElementById('letter').style.display='block';
+},400);
+
+}
+
+
+// PHOTOS
+
+const gallery = document.getElementById('gallery');
+
+for(let i=1;i<=20;i++) {
+
+const img = document.createElement('img');
+
+img.src = `photos/photo${i}.jpg`;
+
+img.alt = `Воспоминание ${i}`;
+
+img.loading = 'lazy';
+
+img.onerror = function() {
+    this.remove();
+};
+
+img.onclick = function() {
+    document.getElementById('bigPhoto').src=this.src;
+    document.getElementById('lightbox').classList.add('show');
+};
+
+gallery.appendChild(img);
+
+}
+
+
+// CLOSE PHOTO
+
+function closePhoto() {
+document.getElementById('lightbox').classList.remove('show');
+}
+
+
+// WISHES
+
+function reveal(element) {
+
+const text=element.querySelector('.hidden-text');
+
+text.classList.toggle('show');
+
+}
+
+
+// GIFTS
+
+const messages = [
+
+"Твой первый сюрприз: пусть каждый новый день приносит тебе что-нибудь хорошее! 🌸",
+
+"Твой второй сюрприз: желаем тебе тысячи причин для искренней улыбки! 💗",
+
+"Твой третий сюрприз: пусть все твои мечты постепенно становятся реальностью! ✨",
+
+"Твой четвёртый сюрприз: никогда не забывай, насколько ты прекрасна! 🎀"
+
+];
+
+function gift(number) {
+
+document.getElementById('giftText').style.display='block';
+
+document.getElementById('giftMessage').innerText=messages[number];
+
+}
+
+
+// GAME
+
+function answer(number) {
+
+const answers = [
+
+"Конечно! Мы хотим, чтобы ты была по-настоящему счастлива! ♡",
+
+"И чтобы каждая твоя мечта однажды исполнилась! ✨",
+
+"А главное — всего этого и даже больше! Ты этого заслуживаешь! 💗"
+
+];
+
+document.getElementById('answerText').innerText=answers[number];
+
+}
+
+
+// SECRET
+
+function secret() {
+
+document.getElementById('secretText').style.display='block';
+
+}
+
+
+// HEARTS
+
+function createHeart() {
+
+const heart=document.createElement('div');
+
+heart.className='floating';
+
+heart.innerHTML=['♡','♥','🌸','✨'][Math.floor(Math.random()*4)];
+
+heart.style.left=Math.random()*100+'vw';
+
+heart.style.bottom='-30px';
+
+heart.style.fontSize=(15+Math.random()*25)+'px';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+}
+
+setInterval(createHeart,1200);
+
+
+// FINAL CELEBRATION
+
+function celebrate() {
+
+for(let i=0;i<60;i++) {
+
+setTimeout(createHeart,i*45);
+
+}
+
+alert('Аминочка, мы тебя поздравляем! 💗');
+
+}
+
+</script>
+<audio id="backgroundMusic" loop>
+    <source src="music/background.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" onclick="toggleMusic()" 
+style="position:fixed;bottom:20px;right:20px;
+z-index:200;background:#d9a8ad;color:white;
+border:none;border-radius:50%;width:55px;height:55px;
+font-size:23px;cursor:pointer;">
+🎵
+</button>
+
+<script>
+const music = document.getElementById('backgroundMusic');
+
+function toggleMusic() {
+    if (music.paused) {
+        music.play();
+        document.getElementById('musicButton').innerHTML = '🔊';
+    } else {
+        music.pause();
+        document.getElementById('musicButton').innerHTML = '🎵';
+    }
+}
+
+// Запускаем музыку после первого нажатия
+document.querySelector('.page.active .btn').addEventListener('click', function startMusic() {
+    music.play().catch(() => {});
+}, { once: true });
+</script>
+</body>
+</html>
